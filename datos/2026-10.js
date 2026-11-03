@@ -8,7 +8,6 @@ REPORTE.agregar({
   id: "2026-10",
   nombre: "Octubre 2026",
   corto: "Oct",
-  borrador: true,
 
   conclusion: "El mes del crecimiento: 223 seguidores nuevos contra 66 en septiembre, e Instagram casi triplicó su alcance con el contenido de internados en Inglaterra. Facebook bajó en vistas porque septiembre tuvo un pico irrepetible de un solo día, pero la campaña de registros sostuvo los leads en 99.",
   kpis: ["comunidad.nuevos", "redes.instagram.alcance", "pauta.leads", "redes.facebook.espectadores"],
