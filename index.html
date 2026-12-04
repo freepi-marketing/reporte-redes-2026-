@@ -12,6 +12,8 @@
 @font-face{font-family:"Jakarta";font-weight:400;font-display:swap;src:url(assets/fonts/jakarta-400.ttf) format("truetype")}
 @font-face{font-family:"Jakarta";font-weight:600;font-display:swap;src:url(assets/fonts/jakarta-600.ttf) format("truetype")}
 @font-face{font-family:"Jakarta";font-weight:800;font-display:swap;src:url(assets/fonts/jakarta-800.ttf) format("truetype")}
+@font-face{font-family:"The Foriene Serif";font-weight:400;font-display:swap;src:url(assets/fonts/the-foriene-serif.otf) format("opentype")}
+@font-face{font-family:"Mea Culpa";font-weight:400;font-display:swap;src:url(assets/fonts/mea-culpa.ttf) format("truetype")}
 
 :root{
   --bg:#F6F4FA; --card:#FFFFFF; --ink:#1A1630; --muted:#6E6A85; --line:#ECE8F2; --soft:#F7F5FB;
@@ -60,6 +62,8 @@ h1,h2,h3,p{margin:0} img{display:block;max-width:100%}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--card);color:var(--azul);box-shadow:0 1px 3px rgba(26,22,48,.14)}
 .tabs button.borr{color:var(--rosa-ink);font-style:italic}
+.tabs button.cert-tab{color:#7E6330}
+.tabs button.cert-tab[aria-selected="true"]{background:#0B1F33;color:#F5F1E8}
 .aviso{background:var(--rosa);color:var(--rosa-ink);font-weight:800;font-size:12px;padding:3px 9px;border-radius:99px;margin-right:4px}
 
 /* KPIs del mes */
@@ -207,7 +211,53 @@ a.ver:hover{text-decoration:underline}
 .cierre img{width:64px;height:64px}
 .cierre p{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:clamp(24px,4.2vw,40px);text-transform:uppercase;line-height:1.04;color:var(--rosa-ink);max-width:20ch;text-wrap:balance}
 .cierre small{font-size:12px;color:var(--rosa-ink);opacity:.8;font-weight:600}
-@media print{body{background:#fff}.tabs,.plan{display:none}.card{box-shadow:none;border:1px solid var(--line)}}
+/* Certificado navideño */
+.cert-form-card:hover,.cert-prev-card:hover{transform:none;box-shadow:var(--sh)}
+.cert-field{display:flex;flex-direction:column;gap:6px}
+.cert-field label,.cert-lab{font:800 11px/1.3 "Jakarta";letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cert-field input{width:100%;font:600 14px/1.4 "Jakarta";color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;transition:border-color .18s,background .18s}
+.cert-field input:focus{outline:none;border-color:var(--azul);background:#fff}
+.cert-opts{display:flex;flex-direction:column;gap:8px}
+.cert-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;cursor:pointer;background:var(--soft);border:1.5px solid var(--line);border-radius:13px;padding:10px 13px;font-family:"Jakarta";transition:border-color .18s,background .18s}
+.cert-opt b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.cert-opt small{font-size:11.5px;font-weight:600;color:var(--muted)}
+.cert-opt:hover{border-color:#C7A86B}
+.cert-opt.on{background:#0B1F33;border-color:#0B1F33}
+.cert-opt.on b{color:#F5F1E8}.cert-opt.on small{color:#DFC48C}
+.cert-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cert-pill{font:700 12.5px "Jakarta";cursor:pointer;background:var(--soft);color:var(--muted);border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;transition:all .18s}
+.cert-pill:hover{color:var(--ink);border-color:#C7A86B}
+.cert-pill.on{background:#0B1F33;color:#F5F1E8;border-color:#0B1F33}
+.cert-themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cert-theme{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;background:var(--soft);border:1.5px solid var(--line);border-radius:13px;padding:10px 11px;font-family:"Jakarta";transition:all .18s}
+.cert-theme .sw{width:28px;height:28px;border-radius:8px;flex:none;border:1.5px solid #C7A86B}
+.cert-theme .sw-marino{background:#0B1F33}.cert-theme .sw-crema{background:#F5F1E8}
+.cert-theme b{display:block;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.cert-theme small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.25}
+.cert-theme.on{border-color:#0B1F33;background:#fff;box-shadow:0 2px 8px rgba(11,31,51,.09)}
+.cert-actions{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.cert-btn{width:100%;font:800 13.5px "Jakarta";border:0;border-radius:13px;padding:12px 16px;cursor:pointer;transition:transform .16s var(--ease),filter .16s}
+.cert-btn:active{transform:scale(.99)}
+.cert-btn.primary{background:#0B1F33;color:#F5F1E8}
+.cert-btn.primary:hover{filter:brightness(1.15)}
+.cert-btn.secondary{background:#F5F1E8;color:#0B1F33;border:1.5px solid #C7A86B}
+.cert-btn.secondary:hover{background:#EFE8D8}
+.cert-prev-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.cert-badge{font:800 11px "Jakarta";letter-spacing:.06em;text-transform:uppercase;background:#F5F1E8;color:#7E6330;border:1px solid #DFC48C;padding:5px 11px;border-radius:99px}
+.cert-stage{background:#ECE8F2;border-radius:16px;padding:clamp(10px,1.8vw,20px);display:grid;place-items:center}
+.cert-stage canvas{width:100%;height:auto;aspect-ratio:11/8.5;display:block;border-radius:10px;box-shadow:0 12px 34px rgba(11,31,51,.18)}
+#cert-print-sheet{display:none}
+
+@page{size:letter landscape;margin:0}
+@media print{
+  body{background:#fff}
+  .tabs,.plan{display:none}
+  .card{box-shadow:none;border:1px solid var(--line)}
+  body.printing-cert{padding:0!important;margin:0!important;background:#fff!important}
+  body.printing-cert .page{display:none!important}
+  body.printing-cert #cert-print-sheet{display:block!important;width:11in;height:8.5in;margin:0;padding:0;overflow:hidden}
+  body.printing-cert #cert-print-sheet img{width:100%;height:100%;display:block;object-fit:contain;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -234,6 +284,7 @@ var REPORTE = { meses: [], agregar: function (m) { this.meses.push(m); } };
 <script src="datos/2026-10.js"></script>
 <script src="datos/2026-11.js"></script>
 <!-- ============================================================ -->
+<script src="assets/js/certificado-navidad.js"></script>
 
 <script>
 (function () {
@@ -449,14 +500,24 @@ var REPORTE = { meses: [], agregar: function (m) { this.meses.push(m); } };
   const visibles = REPORTE.meses.filter(m => !m.oculto && (!m.borrador || BORRADOR)).sort((a, b) => a.id < b.id ? 1 : -1);
   const todos = REPORTE.meses.slice().sort((a, b) => a.id < b.id ? -1 : 1);
 
+  const CERT_ID = "certificado-navidad";
+
   function render(id) {
+    const g = document.getElementById("reporte");
+    if (id === CERT_ID && window.CERTIFICADO_NAVIDAD) {
+      document.title = "SEAL Internacional — Certificado navideño 2026";
+      document.getElementById("sub").textContent = "Esta Navidad, regálales un futuro sin fronteras · Certificado personalizado";
+      document.querySelectorAll("#meses button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === CERT_ID ? "true" : "false"));
+      window.CERTIFICADO_NAVIDAD.render(g);
+      g.classList.remove("anim"); void g.offsetWidth; g.classList.add("anim");
+      return;
+    }
     const m = visibles.find(x => x.id === id) || visibles[0];
     const i = todos.indexOf(m), prev = i > 0 ? todos[i - 1] : null;
     const hist = todos.filter(h => h.id <= m.id && !(h.borrador && !BORRADOR)).slice(-6);
     document.title = "Reporte SEAL — Redes Sociales · " + m.nombre;
     document.getElementById("sub").innerHTML = (m.borrador ? '<span class="aviso">Borrador</span>' : "") + esc(m.conclusion || "SEAL Servicios Internacionales");
     document.querySelectorAll("#meses button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === m.id ? "true" : "false"));
-    const g = document.getElementById("reporte");
     g.innerHTML = kpis(m, prev) + seccionPauta(m, prev, hist) + seccionContactos(m) + seccionComunidad(m, prev) + seccionGoogle(m) +
       `<div class="s12 leyenda" style="justify-content:flex-end"><span><i style="background:var(--rosa-s)"></i>Mes anterior</span><span><i style="background:var(--azul)"></i>Este mes</span></div>` +
       Object.keys(REDES).map(r => tarjetaRed(r, m, prev)).join("") + seccionRanking(m) +
@@ -469,7 +530,8 @@ var REPORTE = { meses: [], agregar: function (m) { this.meses.push(m); } };
   }
 
   const nav = document.getElementById("meses");
-  nav.innerHTML = visibles.map(m => `<button role="tab" data-id="${m.id}"${m.borrador ? ' class="borr"' : ""}>${esc(m.nombre)}${m.borrador ? " · borrador" : ""}</button>`).join("");
+  nav.innerHTML = visibles.map(m => `<button role="tab" data-id="${m.id}"${m.borrador ? ' class="borr"' : ""}>${esc(m.nombre)}${m.borrador ? " · borrador" : ""}</button>`).join("") +
+    `<button role="tab" data-id="${CERT_ID}" class="cert-tab">Certificado Navidad</button>`;
   const btns = [...nav.querySelectorAll("button")];
   btns.forEach((b, i) => {
     b.addEventListener("click", () => { history.replaceState(null, "", location.search + "#" + b.dataset.id); render(b.dataset.id); });
