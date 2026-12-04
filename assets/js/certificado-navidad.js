@@ -84,6 +84,27 @@
   let logoImg = null;
   let logoReady = false;
 
+  const EMOJI_KEYS = ["tree", "gift", "snowflake", "sparkles", "uk"];
+  const emojiImgs = {};
+  let emojisLoaded = false;
+
+  function loadEmojis(cb) {
+    if (emojisLoaded) { cb(); return; }
+    let remaining = EMOJI_KEYS.length;
+    function done() {
+      remaining -= 1;
+      if (remaining <= 0) { emojisLoaded = true; cb(); }
+    }
+    EMOJI_KEYS.forEach(k => {
+      if (emojiImgs[k]) { done(); return; }
+      const img = new Image();
+      img.onload = done;
+      img.onerror = done;
+      img.src = `assets/img/emojis/${k}.png`;
+      emojiImgs[k] = img;
+    });
+  }
+
   function loadLogo(cb) {
     if (logoReady && logoImg) { cb(); return; }
     if (!logoImg) {
@@ -718,6 +739,33 @@
     ctx.restore();
   }
 
+  /* Emojis estilo iPhone (Apple Color Emoji PNGs locales) distribuidos en las 4 esquinas */
+  function drawFestiveEmojis(ctx, theme) {
+    const items = [
+      { key: "snowflake", x: 215,     y: 240,  size: 66, rot: -12 },
+      { key: "sparkles",  x: 365,     y: 175,  size: 50, rot: 8 },
+      { key: "uk",        x: W - 215, y: 240,  size: 66, rot: 10 },
+      { key: "sparkles",  x: W - 365, y: 175,  size: 50, rot: -8 },
+      { key: "gift",      x: 205,     y: 1460, size: 72, rot: -10 },
+      { key: "sparkles",  x: 335,     y: 1515, size: 46, rot: 12 },
+      { key: "tree",      x: W - 205, y: 1456, size: 76, rot: 8 },
+      { key: "snowflake", x: W - 335, y: 1512, size: 52, rot: -10 }
+    ];
+
+    items.forEach(it => {
+      const img = emojiImgs[it.key];
+      if (!img || !img.complete || !img.naturalWidth) return;
+      ctx.save();
+      ctx.translate(it.x, it.y);
+      ctx.rotate((it.rot * Math.PI) / 180);
+      ctx.shadowColor = theme === TEMAS.marino ? "rgba(0, 0, 0, 0.35)" : "rgba(11, 31, 51, 0.16)";
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 4;
+      ctx.drawImage(img, -it.size / 2, -it.size / 2, it.size, it.size);
+      ctx.restore();
+    });
+  }
+
   function drawCertificate(canvas, state) {
     const ctx = canvas.getContext("2d");
     const theme = TEMAS[state.tema] || TEMAS.marino;
@@ -758,6 +806,9 @@
     drawPineCorner(ctx, m2 + 4, m2 + 4, 1, theme);
     drawPineCorner(ctx, W - m2 - 4, m2 + 4, -1, theme);
     drawAmbientSparkles(ctx, theme);
+    if (state.emojis) {
+      drawFestiveEmojis(ctx, theme);
+    }
 
     ctx.restore();
 
@@ -919,7 +970,8 @@
       programa: "verano",
       remitente: "papas",
       firmantes: "",
-      tema: "marino"
+      tema: "marino",
+      emojis: true
     };
 
     const progBtns = PROGRAMAS.map(p => `
@@ -972,6 +1024,14 @@
               <i class="sw sw-crema"></i>
               <span><b>Crema</b><small>Ideal para imprimir</small></span>
             </button>
+          </div>
+        </div>
+
+        <div class="cert-field">
+          <span class="cert-lab">Emojis navideños (estilo iPhone)</span>
+          <div class="cert-pills" id="cert-emojis">
+            <button type="button" class="cert-pill on" data-emojis="on">Con emojis 🎄</button>
+            <button type="button" class="cert-pill" data-emojis="off">Clásico (sin emojis)</button>
           </div>
         </div>
 
@@ -1033,6 +1093,14 @@
       });
     });
 
+    container.querySelectorAll("#cert-emojis button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.emojis = btn.dataset.emojis === "on";
+        container.querySelectorAll("#cert-emojis button").forEach(b => b.classList.toggle("on", b === btn));
+        update();
+      });
+    });
+
     /* Descargar PNG */
     container.querySelector("#cert-dl-png").addEventListener("click", () => {
       update();
@@ -1078,8 +1146,9 @@
       sheet.appendChild(img);
     });
 
-    /* Asegurar que fuentes y logo estén cargados antes del primer trazado */
+    /* Asegurar que fuentes, logo y emojis estén cargados antes del primer trazado */
     loadLogo(update);
+    loadEmojis(update);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (document.fonts.load) {
